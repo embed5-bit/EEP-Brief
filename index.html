@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EEP Brief">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+<title>EEP Brief</title>
+</head>
+<body>
+<header class="top">
+  <button class="ghost" data-act="home" aria-label="Home">EEP Brief</button>
+  <div id="flightChip" class="chip" hidden></div>
+</header>
+
+<main id="view"></main>
+
+<nav id="scen" class="scen" hidden>
+  <button data-scen="DEPRESS" class="on">DEPRESS</button>
+  <button data-scen="ENG">ENG FAIL</button>
+  <button data-scen="ENG+DEPRESS">ENG + DEP</button>
+</nav>
+
+<div id="viewer" class="viewer" hidden>
+  <div class="vbar">
+    <button data-act="vprev">‹</button>
+    <span id="vlabel"></span>
+    <button data-act="vnext">›</button>
+    <button data-act="vclose" class="close">Close</button>
+  </div>
+  <div id="vbody" class="vbody"></div>
+</div>
+
+<input type="file" id="pickPack" accept=".json,application/json" hidden>
+<input type="file" id="pickManual" accept=".pdf,application/pdf" hidden>
+<input type="file" id="pickOFP" accept=".pdf,application/pdf" hidden>
+
+<script src="ofp.js"></script>
+<script src="core.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
